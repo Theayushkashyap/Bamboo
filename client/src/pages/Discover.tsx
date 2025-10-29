@@ -106,7 +106,7 @@ export default function Discover() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-6 md:px-6">
-          <div className="absolute -left-4 top-20 h-32 w-16 opacity-10 hidden xl:block">
+          <div className="absolute -left-4 top-20 h-48 w-24 opacity-30 hidden xl:block">
             <BambooDecoration />
           </div>
           <div className="flex gap-6">

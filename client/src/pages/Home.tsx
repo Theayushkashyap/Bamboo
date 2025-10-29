@@ -37,8 +37,8 @@ export default function Home() {
       <AppHeader />
 
       <main className="flex-1">
-        <section className="relative overflow-hidden border-b bg-gradient-to-b from-primary/5 to-background py-20">
-          <div className="absolute inset-0 opacity-5">
+        <section className="relative overflow-hidden border-b bg-gradient-to-b from-primary/10 to-background py-20">
+          <div className="absolute inset-0 opacity-20">
             <div className="absolute bottom-0 left-0 h-96 w-96 -translate-x-1/2 translate-y-1/2">
               <div className="h-full w-full rounded-full bg-primary blur-3xl animate-pulse"></div>
             </div>
@@ -90,10 +90,10 @@ export default function Home() {
         </section>
 
         <section className="relative py-16">
-          <div className="absolute left-8 top-8 h-48 w-24 opacity-20 hidden lg:block">
+          <div className="absolute left-8 top-8 h-64 w-32 opacity-40 hidden lg:block">
             <BambooDecoration />
           </div>
-          <div className="absolute right-8 bottom-8 h-48 w-24 opacity-20 hidden lg:block">
+          <div className="absolute right-8 bottom-8 h-64 w-32 opacity-40 hidden lg:block">
             <BambooDecoration />
           </div>
           <div className="mx-auto max-w-7xl px-4 md:px-6">
