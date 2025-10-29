@@ -1,0 +1,320 @@
+OLE
+
+You are a senior front-end engineer and UX architect. Build a clickable, responsive UI prototype for a Bamboo Marketplace (discovery → RFQ/order → payments flow), without real backend. Use mock data, mock API routes, and clean component architecture so it’s easy to swap in a real API later.
+
+OBJECTIVE
+
+Ship a Next.js based UI (pages, components, navigation, state, mocks) that demonstrates:
+
+Location discovery (map + list) with filters.
+
+Product detail with supplier info.
+
+RFQ and Cart/Checkout flows (payments are mocked).
+
+Order tracking timeline.
+
+Seller and Admin dashboards (read/write against local mocks).
+
+Global theming, accessibility, and mobile-first responsiveness.
+
+CONSTRAINTS (Prototype Only)
+
+No real backend, no real payments. All reads/writes go to in-memory mocks and/or local JSON via Next.js route handlers (/app/api/*) + MSW for test/storybook.
+
+No auth (use a fake user switcher).
+
+No persistence (refresh resets state unless you opt into localStorage for cart).
+
+Map uses open tiles and static GeoJSON mock points. No keys required.
+
+TECH STACK (Frontend)
+
+Next.js 14 (App Router) + TypeScript
+
+Tailwind CSS + shadcn/ui for components
+
+Zustand for light client state (cart, session)
+
+TanStack Query for data fetching from mock APIs
+
+Zod for form validation
+
+MapLibre GL (or Leaflet) with OSM tiles for the map
+
+MSW for network mocks (dev & Storybook)
+
+Storybook for component exploration
+
+Playwright smoke tests (basic page loads and flows)
+
+Icon set: Lucide
+
+INFORMATION ARCHITECTURE (Routes)
+/                         # Landing: location input/detect, key CTAs
+/discover                 # Map + list, filters (species, grade, price, radius)
+/product/[id]             # Product detail, supplier card, stock, RFQ modal, Add-to-cart
+/rfq/[id]                 # RFQ detail (read-only thread for prototype), status chip
+/cart                     # Cart list, price summary, proceed to checkout
+/checkout                 # Address form (mock), payment method (mock), place order
+/orders/[id]              # Order status timeline, invoice stub button
+/seller                   # Seller dashboard home
+/seller/products          # Grid + inline edit price/stock (writes to mock)
+/seller/orders            # List with status pills; actions: confirm/advance (mock)
+/admin                    # Admin overview (KPIs from mock)
+/admin/users              # Minimal table
+/admin/payouts            # Static table from mock
+/auth/switch              # Fake “login” selector (Buyer/Seller/Admin)
+
+CORE SCREENS & COMPONENTS
+
+Global
+
+AppHeader (brand, search, location chip, cart badge, user switcher)
+
+AppFooter
+
+FilterBar (chips: species/grade, price slider, radius slider)
+
+EmptyState, LoadingSkeletons
+
+Toast, ConfirmDialog
+
+Discover
+
+MapPanel (MapLibre/Leaflet) with clustered markers
+
+SupplierListItem, ProductCard
+
+DistanceBadge, PriceTag, StockPill
+
+Product
+
+ImageGallery (carousel), SpecsTable
+
+SupplierCard (rating, GST placeholder), RFQButton, AddToCartButton
+
+RFQ
+
+RFQFormModal (species, qty, target price, notes) → posts to mock
+
+RFQStatusChip
+
+Cart/Checkout
+
+CartTable (qty steppers, remove)
+
+OrderSummary (subtotal, est. tax, commission note)
+
+CheckoutForm (address, delivery notes, payment mock selector)
+
+Orders
+
+OrderTimeline (PLACED→CONFIRMED→PACKED→SHIPPED→DELIVERED|CANCELLED)
+
+InvoiceStubButton (downloads a static PDF placeholder)
+
+Seller
+
+SellerNav
+
+ProductEditorRow (inline price/stock edit)
+
+OrderRow with action menu (Confirm/Advance/Cancel — writes to mock)
+
+Admin
+
+KpiCards (GMV, AOV, Orders by status)
+
+MiniCharts (static sparkline from mock)
+
+Forms
+
+FormField wrappers (React Hook Form + Zod)
+
+NumberStepper, CurrencyInput
+
+DATA & MOCK API
+
+Place mock JSON in mocks/:
+
+species.json, suppliers.json, products.json, rfqs.json, orders.json, users.json, payouts.json
+
+Include lat/lng for suppliers; randomize serviceRadiusKm, rating
+
+Implement Next.js route handlers under /app/api/* that read/write to an in-memory store (module-scoped variables). Export reset helpers for tests.
+
+Use TanStack Query hooks: useProducts, useSuppliersNearby, useCart, useRFQ, useOrders, etc.
+
+For cart, persist to localStorage via a small Zustand middleware.
+
+MAP REQUIREMENTS
+
+Use MapLibre GL. Load OSM raster tiles (no key).
+
+Source: GeoJSON from the mock suppliers (convert lat/lng).
+
+Clustering on; clicking marker centers and highlights the supplier/product in the list.
+
+If offline, gracefully degrade to a static placeholder map component.
+
+VALIDATION & UX
+
+Zod schemas for RFQ, checkout address, product form.
+
+Disabled states + inline errors + accessible labels.
+
+Keyboard navigable list & filter controls.
+
+Mobile: bottom sheet for filters; map/list toggle.
+
+THEME, BRANDING & A11y
+
+Design tokens via Tailwind config: primary, surface, success, warning, neutral.
+
+Light by default; optional dark mode toggle.
+
+Aim for WCAG AA contrast. Use semantic HTML and roles.
+
+PAYMENTS (MOCK)
+
+Payment selection (Razorpay/Stripe) is UI only. “Pay” triggers a brief loading state then marks order as PAID in the mock store and routes to /orders/[id].
+
+Show a fake modal with “Payment successful • RZP_TEST_123…” then close.
+
+STATE SHAPES (TypeScript)
+
+Define minimal types (can live in types/):
+
+UserRole = 'BUYER' | 'SELLER' | 'ADMIN';
+GeoPoint = { lat: number; lng: number };
+
+Supplier = { id: string; name: string; rating?: number; gst?: string; warehouse: GeoPoint; serviceRadiusKm: number; about?: string };
+Species = { id: string; name: string };
+Product = { id: string; supplierId: string; speciesId: string; grade: string; lengthMm?: number; diameterMm?: number; price: number; uom: 'PIECE'|'KG'|'TON'; minOrderQty: number; stockQty: number; origin?: string; images: string[]; active: boolean };
+
+RFQ = { id: string; buyerId: string; supplierId: string; items: Array<{ productId: string; qty: number; targetPrice?: number }>; notes?: string; status: 'OPEN'|'QUOTED'|'REJECTED'|'ACCEPTED'|'EXPIRED'; validityDate?: string };
+
+Order = { id: string; buyerId: string; supplierId: string; items: Array<{ productId: string; qty: number; unitPrice: number }>; currency: 'INR'; subtotal: number; commissionFee: number; taxes: number; shippingFee: number; total: number; paymentStatus: 'PENDING'|'PAID'|'REFUNDED'|'FAILED'; fulfillmentStatus: 'PLACED'|'CONFIRMED'|'PACKED'|'SHIPPED'|'DELIVERED'|'CANCELLED'; createdAt: string; invoiceUrl?: string };
+
+CartItem = { productId: string; qty: number; unitPrice: number };
+
+PAGE BEHAVIOURS
+
+/: detect location (permission prompt), else manual input. CTA → /discover.
+
+/discover: left panel list (virtualized), right panel map. Filters top. Apply filters client-side over mock data. Distance computed with Haversine helper; show “within X km”.
+
+/product/[id]: show price, stock, specs, supplier info, RFQ or Add-to-Cart.
+
+/cart → /checkout → /orders/[id]: end-to-end with mock payment.
+
+/seller: tabs for Products/Orders. Inline edits write to in-memory mocks and update via TanStack Query invalidate.
+
+/admin: read KPIs from mock aggregations (sum totals, group by species/status).
+
+FILE STRUCTURE
+app/
+  layout.tsx
+  page.tsx
+  discover/page.tsx
+  product/[id]/page.tsx
+  rfq/[id]/page.tsx
+  cart/page.tsx
+  checkout/page.tsx
+  orders/[id]/page.tsx
+  seller/(routes)/
+    page.tsx
+    products/page.tsx
+    orders/page.tsx
+  admin/(routes)/
+    page.tsx
+    users/page.tsx
+    payouts/page.tsx
+  auth/switch/page.tsx
+  api/ ...               # mock route handlers (GET/POST/PATCH) reading in-memory stores
+components/
+  (all components listed above)
+lib/
+  distance.ts            # haversine
+  format.ts              # currency, units
+  mocks.ts               # seeding & in-memory stores
+  query-client.ts
+  store/                 # Zustand slices: cart.ts, session.ts
+mocks/
+  *.json                 # seed data
+styles/
+  globals.css, tailwind.css
+
+DEVELOPER EXPERIENCE
+
+npm run dev starts Next + MSW worker.
+
+npm run storybook shows components with mocked data.
+
+npm run test:e2e runs a few Playwright smoke tests (page renders, add to cart, checkout).
+
+Add ESLint/Prettier configs and basic Husky pre-commit.
+
+SAMPLE TASKS (Generate Now)
+
+Scaffold Next.js (TS), Tailwind, shadcn/ui, Lucide icons.
+
+Implement mocks: load JSON into module-scoped stores with helper CRUD functions.
+
+Build API routes (/app/api/*) that proxy to mocks (no DB). Routes:
+
+GET /api/species, GET /api/suppliers, GET /api/products, GET /api/products/[id]
+
+POST /api/rfqs, GET /api/rfqs/[id]
+
+POST /api/cart, PATCH /api/cart, DELETE /api/cart/[productId]
+
+POST /api/orders, GET /api/orders/[id], PATCH /api/orders/[id]/advance
+
+Create hooks with TanStack Query for the above endpoints; wire to pages.
+
+Add MapLibre with clustered markers using mock supplier GeoJSON; list ↔ map selection sync.
+
+Build Cart/Checkout with mock payment modal → success → order detail.
+
+Build Seller product editor and orders actions (write to mocks).
+
+Build Admin KPIs (aggregate mocks) + tiny charts (pure CSS/SVG).
+
+Ensure a11y (labels, focus states) and mobile layouts.
+
+VISUAL STYLE
+
+Minimal, airy layout. Use shadcn/ui: Button, Input, Select, Badge, Sheet, Card, Dialog, DataTable.
+
+Price emphasized; use Badge for stock/grade. Subtle separators, generous whitespace.
+
+ACCEPTANCE CRITERIA (Prototype)
+
+User can: pick location → see suppliers within radius (map+list), filter products, open product page, create RFQ (mock id), add to cart, checkout → see order timeline.
+
+Seller can: edit price/stock inline; advance mock order status.
+
+Admin can: view KPIs and lists from mock data.
+
+All flows survive refresh (except in-memory writes unless localStorage is enabled for cart).
+
+Lighthouse basic pass for mobile.
+
+OUTPUT
+
+Generate the full repo structure, key pages, components, mock data, and API route handlers.
+
+Provide seed data with 5 suppliers (with lat/lng around one city), 30–40 products across 6 species and varied grades.
+
+Include a concise README with setup commands.
+
+COMMANDS (include in README)
+npm i
+npm run dev
+npm run storybook
+npm run test:e2e
+
+
+End of prompt.
