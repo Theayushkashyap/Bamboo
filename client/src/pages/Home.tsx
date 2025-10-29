@@ -3,10 +3,12 @@ import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
-import { Search, MapPin, Leaf, Shield, TrendingUp, Users } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Search, MapPin, Leaf, Shield, TrendingUp, Users, Package, CheckCircle, ArrowRight, Star } from 'lucide-react';
 import AppHeader from '@/components/AppHeader';
 import AppFooter from '@/components/AppFooter';
 import BambooDecoration from '@/components/BambooDecoration';
+import { mockProducts, mockSpecies } from '@/lib/mock-data';
 
 export default function Home() {
   const [, setLocation] = useLocation();
@@ -235,6 +237,223 @@ export default function Home() {
                     </Button>
                   </a>
                 </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="grid gap-8 md:grid-cols-4 text-center">
+              <div>
+                <div className="text-4xl font-bold text-primary">500+</div>
+                <p className="mt-2 text-sm text-muted-foreground">Verified Suppliers</p>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-primary">2,000+</div>
+                <p className="mt-2 text-sm text-muted-foreground">Products Listed</p>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-primary">10,000+</div>
+                <p className="mt-2 text-sm text-muted-foreground">Orders Completed</p>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-primary">50+</div>
+                <p className="mt-2 text-sm text-muted-foreground">Cities Covered</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t py-16">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold">How It Works</h2>
+              <p className="mt-4 text-muted-foreground">Get started in just a few simple steps</p>
+            </div>
+            
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              <div className="relative">
+                <div className="flex flex-col items-center text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground text-2xl font-bold">
+                    1
+                  </div>
+                  <h3 className="mt-4 text-xl font-semibold">Search & Filter</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Browse bamboo products by species, grade, location, and price. Use our interactive map to find suppliers near you.
+                  </p>
+                </div>
+                <ArrowRight className="hidden md:block absolute right-0 top-8 h-6 w-6 text-muted-foreground/30 -translate-x-1/2 translate-y-1/2" />
+              </div>
+
+              <div className="relative">
+                <div className="flex flex-col items-center text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground text-2xl font-bold">
+                    2
+                  </div>
+                  <h3 className="mt-4 text-xl font-semibold">Compare & Order</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Compare prices and quality grades. Add items to cart or request custom quotes for bulk orders.
+                  </p>
+                </div>
+                <ArrowRight className="hidden md:block absolute right-0 top-8 h-6 w-6 text-muted-foreground/30 -translate-x-1/2 translate-y-1/2" />
+              </div>
+
+              <div>
+                <div className="flex flex-col items-center text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground text-2xl font-bold">
+                    3
+                  </div>
+                  <h3 className="mt-4 text-xl font-semibold">Track & Receive</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Track your order in real-time from confirmation to delivery. Get quality bamboo delivered to your location.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t bg-muted/30 py-16">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold">Popular Bamboo Species</h2>
+              <p className="mt-4 text-muted-foreground">Explore our most sought-after bamboo varieties</p>
+            </div>
+            
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {mockSpecies.slice(0, 4).map((species) => {
+                const productCount = mockProducts.filter(p => p.speciesId === species.id).length;
+                return (
+                  <Card key={species.id} className="overflow-hidden hover-elevate transition-all duration-300">
+                    <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary/5 to-primary/20">
+                      <div className="flex h-full items-center justify-center">
+                        <Leaf className="h-20 w-20 text-primary/40" />
+                      </div>
+                    </div>
+                    <div className="p-4">
+                      <h3 className="font-semibold">{species.name}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
+                        {species.description}
+                      </p>
+                      <div className="mt-3 flex items-center justify-between">
+                        <Badge variant="secondary" className="text-xs">
+                          {productCount} Products
+                        </Badge>
+                        <Link href="/discover">
+                          <a className="text-sm text-primary hover:underline" data-testid={`link-view-${species.id}`}>
+                            View All →
+                          </a>
+                        </Link>
+                      </div>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t py-16">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold">Trusted by Industry Leaders</h2>
+              <p className="mt-4 text-muted-foreground">Join thousands of satisfied buyers and suppliers</p>
+            </div>
+            
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              <Card className="p-6">
+                <div className="flex gap-1 text-yellow-500">
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                </div>
+                <p className="mt-4 text-sm text-muted-foreground">
+                  "The platform has transformed how we source bamboo. The quality verification and transparent pricing have saved us significant time and money."
+                </p>
+                <div className="mt-4">
+                  <p className="font-semibold">Rajesh Kumar</p>
+                  <p className="text-sm text-muted-foreground">Furniture Manufacturer, Mumbai</p>
+                </div>
+              </Card>
+
+              <Card className="p-6">
+                <div className="flex gap-1 text-yellow-500">
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                </div>
+                <p className="mt-4 text-sm text-muted-foreground">
+                  "As a supplier, this marketplace has connected us with serious buyers across the country. The order management system is excellent."
+                </p>
+                <div className="mt-4">
+                  <p className="font-semibold">Priya Sharma</p>
+                  <p className="text-sm text-muted-foreground">Bamboo Supplier, Bangalore</p>
+                </div>
+              </Card>
+
+              <Card className="p-6">
+                <div className="flex gap-1 text-yellow-500">
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                  <Star className="h-5 w-5 fill-current" />
+                </div>
+                <p className="mt-4 text-sm text-muted-foreground">
+                  "Location-based search is a game changer. We can now find quality bamboo suppliers within our delivery radius instantly."
+                </p>
+                <div className="mt-4">
+                  <p className="font-semibold">Amit Patel</p>
+                  <p className="text-sm text-muted-foreground">Construction Company, Delhi</p>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t bg-gradient-to-b from-primary/5 to-background py-20">
+          <div className="mx-auto max-w-4xl px-4 text-center md:px-6">
+            <h2 className="text-3xl font-bold md:text-4xl">
+              Ready to Transform Your Bamboo Sourcing?
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Join our marketplace today and connect with verified suppliers across India
+            </p>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+              <Link href="/discover">
+                <a>
+                  <Button size="lg" className="w-full sm:w-auto" data-testid="button-cta-browse">
+                    <Search className="mr-2 h-4 w-4" />
+                    Browse Products
+                  </Button>
+                </a>
+              </Link>
+              <Link href="/seller">
+                <a>
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto" data-testid="button-cta-sell">
+                    <Package className="mr-2 h-4 w-4" />
+                    Start Selling
+                  </Button>
+                </a>
+              </Link>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-primary" />
+                <span>Free to Join</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-primary" />
+                <span>No Hidden Fees</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-primary" />
+                <span>24/7 Support</span>
               </div>
             </div>
           </div>
