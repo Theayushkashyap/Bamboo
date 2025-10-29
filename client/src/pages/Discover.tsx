@@ -207,72 +207,68 @@ export default function Discover() {
                 </div>
               </div>
 
-              <div className="flex gap-6">
-                {/* Products Grid */}
-                <div
-                  className={`flex-1 ${
-                    viewMode === 'split' ? 'hidden lg:block' : ''
-                  }`}
-                >
-                  {filteredProducts.length > 0 ? (
-                    <div className="grid gap-6 sm:grid-cols-1 lg:grid-cols-2">
-                      {filteredProducts.map(({ product, supplier, species, distance }) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          supplier={supplier}
-                          species={species}
-                          distance={distance}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="flex flex-col items-center justify-center py-20 text-center">
-                      <div className="rounded-full bg-muted p-6 mb-4">
-                        <Package className="h-12 w-12 text-muted-foreground" />
-                      </div>
-                      <h3 className="text-lg font-semibold mb-2">No products found</h3>
-                      <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-                        Try adjusting your filters or search radius to see more results
-                      </p>
-                      {activeFiltersCount > 0 && (
-                        <Button
-                          variant="outline"
-                          onClick={() => setFilters({
-                            speciesIds: [],
-                            grades: [],
-                            priceRange: [0, 1000],
-                            radiusKm: 200,
-                            searchQuery: '',
-                          })}
-                          data-testid="button-clear-filters-empty"
-                        >
-                          Clear all filters
-                        </Button>
-                      )}
-                    </div>
-                  )}
+              {/* Map Panel - Top Section */}
+              {viewMode === 'split' && (
+                <div className="mb-8">
+                  <div className="mb-4 flex items-center justify-between">
+                    <h3 className="text-lg font-semibold">Supplier Locations</h3>
+                    <span className="text-sm text-muted-foreground">
+                      {suppliersInView.length} suppliers on map
+                    </span>
+                  </div>
+                  <div className="h-[400px] rounded-lg overflow-hidden border bg-card">
+                    <MapPanel
+                      suppliers={suppliersInView}
+                      center={userLocation || undefined}
+                      onMarkerClick={setSelectedSupplierId}
+                      selectedSupplierId={selectedSupplierId}
+                    />
+                  </div>
                 </div>
+              )}
 
-                {/* Map Panel */}
-                {viewMode === 'split' && (
-                  <div className="hidden lg:block lg:w-[500px] xl:w-[600px]">
-                    <div className="sticky top-20">
-                      <div className="mb-3 flex items-center justify-between">
-                        <h3 className="font-semibold">Supplier Locations</h3>
-                        <span className="text-sm text-muted-foreground">
-                          {suppliersInView.length} on map
-                        </span>
-                      </div>
-                      <div className="h-[calc(100vh-12rem)] rounded-lg overflow-hidden border">
-                        <MapPanel
-                          suppliers={suppliersInView}
-                          center={userLocation || undefined}
-                          onMarkerClick={setSelectedSupplierId}
-                          selectedSupplierId={selectedSupplierId}
-                        />
-                      </div>
+              {/* Products Grid - Bottom Section */}
+              <div>
+                <div className="mb-4 flex items-center justify-between">
+                  <h3 className="text-lg font-semibold">Available Products</h3>
+                </div>
+                
+                {filteredProducts.length > 0 ? (
+                  <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+                    {filteredProducts.map(({ product, supplier, species, distance }) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        supplier={supplier}
+                        species={species}
+                        distance={distance}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center justify-center py-20 text-center">
+                    <div className="rounded-full bg-muted p-6 mb-4">
+                      <Package className="h-12 w-12 text-muted-foreground" />
                     </div>
+                    <h3 className="text-lg font-semibold mb-2">No products found</h3>
+                    <p className="text-sm text-muted-foreground mb-6 max-w-sm">
+                      Try adjusting your filters or search radius to see more results
+                    </p>
+                    {activeFiltersCount > 0 && (
+                      <Button
+                        variant="outline"
+                        onClick={() => setFilters({
+                          speciesIds: [],
+                          grades: [],
+                          priceRange: [0, 1000],
+                          radiusKm: 200,
+                          searchQuery: '',
+                        })}
+                        data-testid="button-clear-filters-empty"
+                      >
+                        Clear all filters
+                      </Button>
+                    )}
                   </div>
                 )}
               </div>
