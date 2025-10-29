@@ -6,6 +6,7 @@ interface CartState {
   items: CartItem[];
   addItem: (item: CartItem) => void;
   updateQuantity: (productId: string, qty: number) => void;
+  updateQty: (productId: string, qty: number) => void;
   removeItem: (productId: string) => void;
   clearCart: () => void;
 }
@@ -27,6 +28,10 @@ export const useCartStore = create<CartState>()(
           return { items: [...state.items, item] };
         }),
       updateQuantity: (productId, qty) =>
+        set((state) => ({
+          items: state.items.map((i) => (i.productId === productId ? { ...i, qty } : i)),
+        })),
+      updateQty: (productId, qty) =>
         set((state) => ({
           items: state.items.map((i) => (i.productId === productId ? { ...i, qty } : i)),
         })),
