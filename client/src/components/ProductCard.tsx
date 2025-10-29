@@ -42,7 +42,7 @@ export default function ProductCard({
   return (
     <Link href={`/product/${product.id}`}>
       <a data-testid={`card-product-${product.id}`}>
-        <Card className="overflow-hidden hover-elevate">
+        <Card className="overflow-hidden hover-elevate transition-all duration-300 hover:scale-[1.02]">
           <div className="relative aspect-[4/3] overflow-hidden bg-muted">
             <img
               src={product.images[0]}

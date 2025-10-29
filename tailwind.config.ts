@@ -100,6 +100,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "bamboo-sway": "bamboo-sway 8s ease-in-out infinite",
+        "bamboo-grow": "bamboo-grow 0.8s ease-out",
       },
     },
   },

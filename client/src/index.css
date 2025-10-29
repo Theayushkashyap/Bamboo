@@ -239,7 +239,21 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background-image: 
+      linear-gradient(to bottom, transparent 95%, hsl(var(--primary) / 0.02) 100%),
+      repeating-linear-gradient(90deg, transparent, transparent 50px, hsl(var(--primary) / 0.015) 50px, hsl(var(--primary) / 0.015) 51px);
   }
+}
+
+@keyframes bamboo-sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-2px) rotate(-0.5deg); }
+  75% { transform: translateX(2px) rotate(0.5deg); }
+}
+
+@keyframes bamboo-grow {
+  0% { transform: scaleY(0); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
 }
 
 /**

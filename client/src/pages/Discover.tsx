@@ -4,6 +4,7 @@ import AppFooter from '@/components/AppFooter';
 import FilterBar from '@/components/FilterBar';
 import ProductCard from '@/components/ProductCard';
 import MapPanel from '@/components/MapPanel';
+import BambooDecoration from '@/components/BambooDecoration';
 import { Button } from '@/components/ui/button';
 import { Map, List } from 'lucide-react';
 import type { FilterState } from '@shared/types';
@@ -104,7 +105,10 @@ export default function Discover() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-6 md:px-6">
+        <div className="relative mx-auto max-w-7xl px-4 py-6 md:px-6">
+          <div className="absolute -left-4 top-20 h-32 w-16 opacity-10 hidden xl:block">
+            <BambooDecoration />
+          </div>
           <div className="flex gap-6">
             <aside className="w-64 shrink-0">
               <FilterBar filters={filters} onFiltersChange={setFilters} />

@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Search, MapPin, Leaf, Shield, TrendingUp, Users } from 'lucide-react';
 import AppHeader from '@/components/AppHeader';
 import AppFooter from '@/components/AppFooter';
+import BambooDecoration from '@/components/BambooDecoration';
 
 export default function Home() {
   const [, setLocation] = useLocation();
@@ -36,8 +37,16 @@ export default function Home() {
       <AppHeader />
 
       <main className="flex-1">
-        <section className="border-b bg-gradient-to-b from-primary/5 to-background py-20">
-          <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <section className="relative overflow-hidden border-b bg-gradient-to-b from-primary/5 to-background py-20">
+          <div className="absolute inset-0 opacity-5">
+            <div className="absolute bottom-0 left-0 h-96 w-96 -translate-x-1/2 translate-y-1/2">
+              <div className="h-full w-full rounded-full bg-primary blur-3xl animate-pulse"></div>
+            </div>
+            <div className="absolute right-0 top-0 h-96 w-96 translate-x-1/2 -translate-y-1/2">
+              <div className="h-full w-full rounded-full bg-primary blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+            </div>
+          </div>
+          <div className="relative mx-auto max-w-7xl px-4 md:px-6">
             <div className="mx-auto max-w-3xl text-center">
               <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
                 Discover Quality Bamboo Suppliers Near You
@@ -80,7 +89,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-16">
+        <section className="relative py-16">
+          <div className="absolute left-8 top-8 h-48 w-24 opacity-20 hidden lg:block">
+            <BambooDecoration />
+          </div>
+          <div className="absolute right-8 bottom-8 h-48 w-24 opacity-20 hidden lg:block">
+            <BambooDecoration />
+          </div>
           <div className="mx-auto max-w-7xl px-4 md:px-6">
             <h2 className="text-center text-3xl font-bold">Why Choose Our Marketplace</h2>
             <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
