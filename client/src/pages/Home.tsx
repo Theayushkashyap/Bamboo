@@ -8,11 +8,15 @@ import { Search, MapPin, Leaf, Shield, TrendingUp, Users, Package, CheckCircle, 
 import AppHeader from '@/components/AppHeader';
 import AppFooter from '@/components/AppFooter';
 import BambooDecoration from '@/components/BambooDecoration';
-import { mockProducts, mockSpecies } from '@/lib/mock-data';
+import SpeciesDialog from '@/components/SpeciesDialog';
+import { mockProducts, mockSpecies, mockSuppliers } from '@/lib/mock-data';
+import type { Species } from '@shared/types';
 
 export default function Home() {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSpecies, setSelectedSpecies] = useState<Species | null>(null);
+  const [speciesDialogOpen, setSpeciesDialogOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -325,7 +329,15 @@ export default function Home() {
               {mockSpecies.slice(0, 4).map((species) => {
                 const productCount = mockProducts.filter(p => p.speciesId === species.id).length;
                 return (
-                  <Card key={species.id} className="overflow-hidden hover-elevate transition-all duration-300">
+                  <Card 
+                    key={species.id} 
+                    className="overflow-hidden hover-elevate transition-all duration-300 cursor-pointer"
+                    onClick={() => {
+                      setSelectedSpecies(species);
+                      setSpeciesDialogOpen(true);
+                    }}
+                    data-testid={`card-species-${species.id}`}
+                  >
                     <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary/5 to-primary/20">
                       <div className="flex h-full items-center justify-center">
                         <Leaf className="h-20 w-20 text-primary/40" />
@@ -340,11 +352,9 @@ export default function Home() {
                         <Badge variant="secondary" className="text-xs">
                           {productCount} Products
                         </Badge>
-                        <Link href="/discover">
-                          <a className="text-sm text-primary hover:underline" data-testid={`link-view-${species.id}`}>
-                            View All →
-                          </a>
-                        </Link>
+                        <span className="text-sm text-primary" data-testid={`link-view-${species.id}`}>
+                          View Details →
+                        </span>
                       </div>
                     </div>
                   </Card>
@@ -461,6 +471,21 @@ export default function Home() {
       </main>
 
       <AppFooter />
+
+      {/* Species Details Dialog */}
+      {selectedSpecies && (
+        <SpeciesDialog
+          species={selectedSpecies}
+          products={mockProducts
+            .filter(p => p.speciesId === selectedSpecies.id)
+            .map(product => ({
+              product,
+              supplier: mockSuppliers.find(s => s.id === product.supplierId)!
+            }))}
+          open={speciesDialogOpen}
+          onOpenChange={setSpeciesDialogOpen}
+        />
+      )}
     </div>
   );
 }
