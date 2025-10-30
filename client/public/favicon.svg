@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bambooGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="32" fill="url(#bambooGrad)"/>
+  
+  <!-- Bamboo stalks -->
+  <g fill="#34d399" stroke="#047857" stroke-width="1.5">
+    <!-- Left stalk -->
+    <rect x="20" y="14" width="6" height="36" rx="3" opacity="0.9"/>
+    <line x1="20" y1="24" x2="26" y2="24" stroke="#047857" stroke-width="1"/>
+    <line x1="20" y1="36" x2="26" y2="36" stroke="#047857" stroke-width="1"/>
+    
+    <!-- Middle stalk -->
+    <rect x="29" y="10" width="6" height="44" rx="3"/>
+    <line x1="29" y1="22" x2="35" y2="22" stroke="#047857" stroke-width="1"/>
+    <line x1="29" y1="34" x2="35" y2="34" stroke="#047857" stroke-width="1"/>
+    <line x1="29" y1="46" x2="35" y2="46" stroke="#047857" stroke-width="1"/>
+    
+    <!-- Right stalk -->
+    <rect x="38" y="16" width="6" height="34" rx="3" opacity="0.9"/>
+    <line x1="38" y1="26" x2="44" y2="26" stroke="#047857" stroke-width="1"/>
+    <line x1="38" y1="38" x2="44" y2="38" stroke="#047857" stroke-width="1"/>
+  </g>
+  
+  <!-- Bamboo leaves -->
+  <g fill="#d1fae5">
+    <ellipse cx="18" cy="18" rx="8" ry="3" transform="rotate(-45 18 18)" opacity="0.8"/>
+    <ellipse cx="46" cy="20" rx="8" ry="3" transform="rotate(45 46 20)" opacity="0.8"/>
+    <ellipse cx="32" cy="8" rx="7" ry="3" transform="rotate(0 32 8)" opacity="0.8"/>
+  </g>
+</svg>
