@@ -1,4 +1,19 @@
 import type { Supplier, Species, Product, User, RFQ, Order, Payout } from '@shared/types';
+import mosoBambooImg from '@assets/stock_images/moso_bamboo_forest_g_3439810a.jpg';
+import guaduaBambooImg from '@assets/stock_images/guadua_bamboo_constr_46d39ab2.jpg';
+import dendrocalmusImg from '@assets/stock_images/giant_tropical_bambo_1c20765a.jpg';
+import bambusaImg from '@assets/stock_images/bambusa_clumping_bam_5523be7b.jpg';
+import phyllostachysImg from '@assets/stock_images/phyllostachys_bamboo_5035b456.jpg';
+import timorBlackImg from '@assets/stock_images/black_bamboo_dark_ti_42c36584.jpg';
+
+export const speciesImages: Record<string, string> = {
+  '1': mosoBambooImg,
+  '2': guaduaBambooImg,
+  '3': dendrocalmusImg,
+  '4': bambusaImg,
+  '5': phyllostachysImg,
+  '6': timorBlackImg,
+};
 
 export const mockSpecies: Species[] = [
   { id: '1', name: 'Moso Bamboo', description: 'Large diameter, fast-growing' },

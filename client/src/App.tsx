@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Discover from "@/pages/Discover";
 import ProductDetail from "@/pages/ProductDetail";
+import SpeciesDetail from "@/pages/SpeciesDetail";
 import Cart from "@/pages/Cart";
 import Checkout from "@/pages/Checkout";
 import OrderDetail from "@/pages/OrderDetail";
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/discover" component={Discover} />
       <Route path="/product/:id" component={ProductDetail} />
+      <Route path="/species/:id" component={SpeciesDetail} />
       <Route path="/cart" component={Cart} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/orders/:id" component={OrderDetail} />

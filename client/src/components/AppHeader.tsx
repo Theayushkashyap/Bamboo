@@ -24,15 +24,13 @@ export default function AppHeader() {
           >
             <Menu className="h-5 w-5" />
           </Button>
-          <Link href="/">
-            <a className="flex items-center gap-2" data-testid="link-home">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                <span className="text-sm font-bold">B</span>
-              </div>
-              <span className="hidden text-lg font-semibold md:inline">
-                Bamboo Marketplace
-              </span>
-            </a>
+          <Link href="/" className="flex items-center gap-2" data-testid="link-home">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+              <span className="text-sm font-bold">B</span>
+            </div>
+            <span className="hidden text-lg font-semibold md:inline">
+              Bamboo Marketplace
+            </span>
           </Link>
         </div>
 
@@ -60,31 +58,27 @@ export default function AppHeader() {
           </Button>
 
           <Link href="/cart">
-            <a data-testid="link-cart">
-              <Button variant="ghost" size="icon" className="relative">
-                <ShoppingCart className="h-5 w-5" />
-                {cartItemCount > 0 && (
-                  <Badge
-                    variant="destructive"
-                    className="absolute -right-1 -top-1 h-5 min-w-5 rounded-full px-1 text-xs"
-                    data-testid="badge-cart-count"
-                  >
-                    {cartItemCount}
-                  </Badge>
-                )}
-              </Button>
-            </a>
+            <Button variant="ghost" size="icon" className="relative" data-testid="link-cart">
+              <ShoppingCart className="h-5 w-5" />
+              {cartItemCount > 0 && (
+                <Badge
+                  variant="destructive"
+                  className="absolute -right-1 -top-1 h-5 min-w-5 rounded-full px-1 text-xs"
+                  data-testid="badge-cart-count"
+                >
+                  {cartItemCount}
+                </Badge>
+              )}
+            </Button>
           </Link>
 
           <Link href="/auth/switch">
-            <a data-testid="link-user">
-              <Button variant="ghost" size="sm" className="gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-medium">
-                  {currentUser.name.charAt(0)}
-                </div>
-                <span className="hidden md:inline">{currentUser.name}</span>
-              </Button>
-            </a>
+            <Button variant="ghost" size="sm" className="gap-2" data-testid="link-user">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-medium">
+                {currentUser.name.charAt(0)}
+              </div>
+              <span className="hidden md:inline">{currentUser.name}</span>
+            </Button>
           </Link>
         </div>
       </div>

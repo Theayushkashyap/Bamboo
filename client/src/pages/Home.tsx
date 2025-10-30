@@ -8,30 +8,11 @@ import { Search, MapPin, Leaf, Shield, TrendingUp, Users, Package, CheckCircle, 
 import AppHeader from '@/components/AppHeader';
 import AppFooter from '@/components/AppFooter';
 import BambooDecoration from '@/components/BambooDecoration';
-import SpeciesDialog from '@/components/SpeciesDialog';
-import { mockProducts, mockSpecies, mockSuppliers } from '@/lib/mock-data';
-import type { Species } from '@shared/types';
-import mosoBambooImg from '@assets/stock_images/moso_bamboo_forest_g_3439810a.jpg';
-import guaduaBambooImg from '@assets/stock_images/guadua_bamboo_constr_46d39ab2.jpg';
-import dendrocalmusImg from '@assets/stock_images/giant_tropical_bambo_1c20765a.jpg';
-import bambusaImg from '@assets/stock_images/bambusa_clumping_bam_5523be7b.jpg';
-import phyllostachysImg from '@assets/stock_images/phyllostachys_bamboo_5035b456.jpg';
-import timorBlackImg from '@assets/stock_images/black_bamboo_dark_ti_42c36584.jpg';
+import { mockProducts, mockSpecies, speciesImages } from '@/lib/mock-data';
 
 export default function Home() {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSpecies, setSelectedSpecies] = useState<Species | null>(null);
-  const [speciesDialogOpen, setSpeciesDialogOpen] = useState(false);
-
-  const speciesImages: Record<string, string> = {
-    '1': mosoBambooImg,
-    '2': guaduaBambooImg,
-    '3': dendrocalmusImg,
-    '4': bambusaImg,
-    '5': phyllostachysImg,
-    '6': timorBlackImg,
-  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -344,15 +325,11 @@ export default function Home() {
               {mockSpecies.slice(0, 4).map((species) => {
                 const productCount = mockProducts.filter(p => p.speciesId === species.id).length;
                 return (
-                  <Card 
-                    key={species.id} 
-                    className="overflow-hidden hover-elevate transition-all duration-300 cursor-pointer"
-                    onClick={() => {
-                      setSelectedSpecies(species);
-                      setSpeciesDialogOpen(true);
-                    }}
-                    data-testid={`card-species-${species.id}`}
-                  >
+                  <Link key={species.id} href={`/species/${species.id}`}>
+                    <a data-testid={`card-species-${species.id}`}>
+                      <Card 
+                        className="overflow-hidden hover-elevate transition-all duration-300 cursor-pointer h-full"
+                      >
                     <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary/5 to-primary/20">
                       {speciesImages[species.id] ? (
                         <img
@@ -381,6 +358,8 @@ export default function Home() {
                       </div>
                     </div>
                   </Card>
+                    </a>
+                  </Link>
                 );
               })}
             </div>
@@ -494,21 +473,6 @@ export default function Home() {
       </main>
 
       <AppFooter />
-
-      {/* Species Details Dialog */}
-      {selectedSpecies && (
-        <SpeciesDialog
-          species={selectedSpecies}
-          products={mockProducts
-            .filter(p => p.speciesId === selectedSpecies.id)
-            .map(product => ({
-              product,
-              supplier: mockSuppliers.find(s => s.id === product.supplierId)!
-            }))}
-          open={speciesDialogOpen}
-          onOpenChange={setSpeciesDialogOpen}
-        />
-      )}
     </div>
   );
 }
