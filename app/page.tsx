@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
@@ -39,6 +40,15 @@ export default function Home() {
     { label: 'Cities Covered', value: '100+', icon: MapPin },
     { label: 'Orders Completed', value: '10K+', icon: CheckCircle },
   ];
+
+  const speciesImages: Record<string, string> = {
+    '1': '/images/species/moso_bamboo_forest_g_3439810a.jpg',
+    '2': '/images/species/guadua_bamboo_constr_46d39ab2.jpg',
+    '3': '/images/species/giant_tropical_bambo_1c20765a.jpg',
+    '4': '/images/species/bambusa_clumping_bam_5523be7b.jpg',
+    '5': '/images/species/phyllostachys_bamboo_5035b456.jpg',
+    '6': '/images/species/black_bamboo_dark_ti_42c36584.jpg',
+  };
 
   const popularSpecies = mockSpecies.slice(0, 4);
   const testimonials = [
@@ -222,8 +232,20 @@ export default function Home() {
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {popularSpecies.map((species) => (
                 <Card key={species.id} className="overflow-hidden hover-elevate cursor-pointer">
-                  <div className="aspect-[4/3] bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                    <Leaf className="h-16 w-16 text-primary/40" />
+                  <div className="aspect-[4/3] relative overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5">
+                    {speciesImages[species.id] ? (
+                      <Image
+                        src={speciesImages[species.id]}
+                        alt={species.name}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center">
+                        <Leaf className="h-16 w-16 text-primary/40" />
+                      </div>
+                    )}
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold">{species.name}</h3>

@@ -11,12 +11,27 @@ import BambooDecoration from '@/components/BambooDecoration';
 import SpeciesDialog from '@/components/SpeciesDialog';
 import { mockProducts, mockSpecies, mockSuppliers } from '@/lib/mock-data';
 import type { Species } from '@shared/types';
+import mosoBambooImg from '@assets/stock_images/moso_bamboo_forest_g_3439810a.jpg';
+import guaduaBambooImg from '@assets/stock_images/guadua_bamboo_constr_46d39ab2.jpg';
+import dendrocalmusImg from '@assets/stock_images/giant_tropical_bambo_1c20765a.jpg';
+import bambusaImg from '@assets/stock_images/bambusa_clumping_bam_5523be7b.jpg';
+import phyllostachysImg from '@assets/stock_images/phyllostachys_bamboo_5035b456.jpg';
+import timorBlackImg from '@assets/stock_images/black_bamboo_dark_ti_42c36584.jpg';
 
 export default function Home() {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSpecies, setSelectedSpecies] = useState<Species | null>(null);
   const [speciesDialogOpen, setSpeciesDialogOpen] = useState(false);
+
+  const speciesImages: Record<string, string> = {
+    '1': mosoBambooImg,
+    '2': guaduaBambooImg,
+    '3': dendrocalmusImg,
+    '4': bambusaImg,
+    '5': phyllostachysImg,
+    '6': timorBlackImg,
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -339,9 +354,17 @@ export default function Home() {
                     data-testid={`card-species-${species.id}`}
                   >
                     <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary/5 to-primary/20">
-                      <div className="flex h-full items-center justify-center">
-                        <Leaf className="h-20 w-20 text-primary/40" />
-                      </div>
+                      {speciesImages[species.id] ? (
+                        <img
+                          src={speciesImages[species.id]}
+                          alt={species.name}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center">
+                          <Leaf className="h-20 w-20 text-primary/40" />
+                        </div>
+                      )}
                     </div>
                     <div className="p-4">
                       <h3 className="font-semibold">{species.name}</h3>
