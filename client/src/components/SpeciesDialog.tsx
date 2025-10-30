@@ -25,8 +25,8 @@ export default function SpeciesDialog({ species, products, open, onOpenChange }:
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[85vh] sm:max-h-[90vh] overflow-hidden w-[95vw] sm:w-full p-0" data-testid="dialog-species-details">
-        <div className="overflow-y-auto max-h-[calc(85vh-2rem)] sm:max-h-[calc(90vh-2rem)] p-4 sm:p-6">
+      <DialogContent className="max-w-4xl max-h-[80vh] sm:max-h-[85vh] overflow-hidden w-[95vw] sm:w-full p-0 flex flex-col" data-testid="dialog-species-details">
+        <div className="overflow-y-scroll max-h-[70vh] sm:max-h-[75vh] p-4 sm:p-6 flex-1">
           <DialogHeader>
             <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
               <div className="rounded-lg bg-primary/10 p-2 sm:p-3">
