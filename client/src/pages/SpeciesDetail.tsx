@@ -193,16 +193,16 @@ export default function SpeciesDetail() {
               </Link>
             </div>
             
-            <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {products.map(({ product, supplier }) => (
-                <Card 
-                  key={product.id} 
-                  className="p-4 hover-elevate transition-all"
+                <Card
+                  key={product.id}
+                  className="p-4 hover-elevate transition-all h-full"
                 >
-                  <div className="flex flex-col sm:flex-row gap-4 items-start">
+                  <div className="flex flex-col justify-between gap-4 h-full">
                     {/* Product Info */}
-                    <div className="flex-1 space-y-2">
-                      <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-3">
                         <div>
                           <h3 className="font-semibold">{supplier.name}</h3>
                           <p className="text-sm text-muted-foreground">
@@ -212,22 +212,22 @@ export default function SpeciesDetail() {
                         <Badge variant="secondary">Grade {product.grade}</Badge>
                       </div>
                       
-                      <div className="flex flex-wrap gap-4 text-sm">
-                        <div>
+                      <div className="flex flex-wrap gap-4 text-sm mt-1">
+                        <div className="min-w-[120px]">
                           <span className="text-muted-foreground">Length: </span>
                           <span className="font-medium">{product.lengthMm}mm</span>
                         </div>
-                        <div>
+                        <div className="min-w-[120px]">
                           <span className="text-muted-foreground">Diameter: </span>
                           <span className="font-medium">{product.diameterMm}mm</span>
                         </div>
                         {product.origin && (
-                          <div>
+                          <div className="min-w-[120px]">
                             <span className="text-muted-foreground">Origin: </span>
                             <span className="font-medium">{product.origin}</span>
                           </div>
                         )}
-                        <div>
+                        <div className="min-w-[120px]">
                           {product.stockQty > 0 ? (
                             <span className="text-sm text-green-600 dark:text-green-400 font-medium">In Stock</span>
                           ) : (
@@ -238,12 +238,12 @@ export default function SpeciesDetail() {
                     </div>
                     
                     {/* Price & Actions */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto">
-                      <div className="text-right">
+                    <div className="flex items-end justify-between gap-4 mt-2">
+                      <div>
                         <div className="text-2xl font-bold text-primary">
                           ₹{product.price}
                         </div>
-                        <div className="text-xs text-muted-foreground">
+                        <div className="text-xs text-muted-foreground leading-tight">
                           per {product.uom}
                         </div>
                         <div className="text-xs text-muted-foreground mt-1">
